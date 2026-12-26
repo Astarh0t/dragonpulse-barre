@@ -16,6 +16,10 @@ Une barre des tâches animée et gratuite pour Windows 10 et 11. Elle prend le s
 
 Au premier lancement, Windows peut afficher un avertissement car l'éditeur est encore récent : « Informations complémentaires », puis « Exécuter quand même ».
 
+## Le fond et la barre réunis
+
+**[DragonPulse Ryujin](https://astarh0t.github.io/dragonpulse-ryujin/)** réunit le fond et la barre dans un seul logiciel, avec une seule fenêtre de réglages et une seule mise à jour. [Son dépôt](https://github.com/Astarh0t/dragonpulse-ryujin).
+
 ## DragonPulse, le fond d'écran
 
 Le fond d'écran vivant qui va avec, gratuit et séparé : **[voir DragonPulse](https://astarh0t.github.io/dragonpulse-app/)** · **[son dépôt](https://github.com/Astarh0t/dragonpulse-app)**.
@@ -31,5 +35,7 @@ Le fond d'écran vivant qui va avec, gratuit et séparé : **[voir DragonPulse](
 - In English, French and Spanish
 
 **[Website](https://astarh0t.github.io/dragonpulse-barre/)** · **[Download DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-barre/releases/latest/download/DragonPulseBarre.exe)** (under 1 MB, portable)
+
+**[DragonPulse Ryujin](https://astarh0t.github.io/dragonpulse-ryujin/)** brings the live wallpaper and the taskbar together in one app.
 
 © 2026 ASTARHOT. Tous droits réservés, voir [LICENCE.txt](LICENCE.txt). Ce dépôt contient la page et le logiciel, pas son code source. Windows est une marque de Microsoft. Logiciel indépendant, sans lien avec Microsoft.
