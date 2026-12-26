@@ -4,12 +4,12 @@
 
 Une barre des tâches animée et gratuite pour Windows 10 et 11. Elle prend le style du thème affiché par [DragonPulse](https://astarh0t.github.io/dragonpulse-app/), et elle marche aussi toute seule.
 
-**[Voir la présentation](https://astarh0t.github.io/dragonpulse-barre/)** · **[Télécharger DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-barre/releases/latest/download/DragonPulseBarre.exe)** (moins de 1 Mo, rien à installer)
+**[Voir la présentation](https://astarh0t.github.io/dragonpulse-barre/)** · **[Télécharger DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-barre/releases/latest/download/DragonPulseBarre.exe)** (1 Mo, rien à installer)
 
 - En plus de la barre de Windows, ou à sa place : « Éteinte » rend sa barre à Windows
 - En haut, en bas, à gauche ou à droite, en une ou deux parties
 - D'un clic, elle se replie en une petite languette et laisse tout l'écran à vos fenêtres
-- Vos raccourcis, les fenêtres ouvertes et les mesures du PC en direct
+- Vos raccourcis, les fenêtres ouvertes et les mesures du PC en direct, températures comprises
 - Quatre verres à utiliser sans DragonPulse
 - En français, en anglais et en espagnol, selon la langue de Windows
 - Mise à jour en un clic depuis les réglages
@@ -30,11 +30,11 @@ Le fond d'écran vivant qui va avec, gratuit et séparé : **[voir DragonPulse](
 
 - Next to the Windows taskbar or in its place; switch it off and Windows gets its taskbar back
 - Any side of the screen, in one or two parts, and it folds away in one click
-- Pinned apps, open windows and live PC stats
+- Pinned apps, open windows and live PC stats, including temperatures
 - Four glass styles that don't need DragonPulse
 - In English, French and Spanish
 
-**[Website](https://astarh0t.github.io/dragonpulse-barre/)** · **[Download DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-barre/releases/latest/download/DragonPulseBarre.exe)** (under 1 MB, portable)
+**[Website](https://astarh0t.github.io/dragonpulse-barre/)** · **[Download DragonPulseBarre.exe](https://github.com/Astarh0t/dragonpulse-barre/releases/latest/download/DragonPulseBarre.exe)** (1 MB, portable)
 
 **[DragonPulse Ryujin](https://astarh0t.github.io/dragonpulse-ryujin/)** brings the live wallpaper and the taskbar together in one app.
 

@@ -15,7 +15,6 @@ const SIGNES = {  // sur 24 × 24, en traits
   loupe: 'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12M14.5 14.5 20 20', icones: 'M5 15l7-7 7 7', reseau: 'M2.5 10a13.5 13.5 0 0 1 19 0M5.8 13.2a9 9 0 0 1 12.4 0M9 16.3a4.3 4.3 0 0 1 6 0M12 19.4v.1',
   son: 'M4 10v4h3.2L12 18V6L7.200 10zM15.500 9.200a4 4 0 0 1 0 5.600M18 6.800a7.400 7.400 0 0 1 0 10.400', micro: 'M12 3.500a2.700 2.700 0 0 0-2.700 2.700v5.600a2.700 2.700 0 0 0 5.400 0V6.200A2.700 2.700 0 0 0 12 3.500M6.500 11.500a5.500 5.500 0 0 0 11 0M12 17v3.500',
   centre: 'M3 8h9M17 8h4M3 16h4M12 16h9M14.500 5.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M9.500 13.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5',
-  roue: 'M12 8.800a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400M10.300 3h3.400l.5 2.500 1.700 1 2.400-.9 1.700 2.900-1.900 1.700v2l1.900 1.700-1.700 2.900-2.400-.9-1.700 1-.5 2.500h-3.400l-.5-2.500-1.700-1-2.400.9L4 13.900l1.900-1.700v-2L4 8.500l1.700-2.900 2.400.9 1.700-1z',
 };
 Object.assign(SIGNES, {bas: 'M6 9.5l6 6 6-6', haut: 'M6 14.5l6-6 6 6', gauche: 'M14.5 6l-6 6 6 6', droite: 'M9.5 6l6 6-6 6'});
 const OPPOSE = {bas: 'haut', haut: 'bas', gauche: 'droite', droite: 'gauche'};
@@ -28,24 +27,24 @@ const mel = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 const css = (c, a = 1) => `rgba(${c.map(Math.round).join()},${a})`;
 const BLANC = [255, 255, 255];
 const bosse = (d) => (Math.cos(Math.PI * Math.min(1, Math.abs(d))) + 1) / 2;
-/* Mesures inventées pour la page, qui bougent doucement. */
-const jauges = (s) => { const f = (a, b, c) => Math.round(a + b * Math.sin(s / 2.3 + c) + b * .6 * Math.sin(s / 1.1 + 2 * c)); return [f(24, 9, 0), f(41, 14, 1), f(58, 2, 2)]; };
+/* Mesures d'exemple, qui bougent doucement. */
+const jauges = (s) => { const f = (a, b, c) => Math.round(a + b * Math.sin(s / 2.3 + c) + b * .6 * Math.sin(s / 1.1 + 2 * c)); return [f(24, 9, 0), f(41, 14, 1), f(58, 2, 2), f(62, 3, 3), f(54, 2, 4)]; };
 
 class Barre {
   /** o : habit, bord (bas, haut, gauche, droite), part (tout, raccourcis, infos), taille des icônes en px, champ de recherche. */
   constructor(toile, o) { this.toile = toile; this.o = {bord: 'bas', part: 'tout', taille: 46, champ: true, marge: 8, zoom: .55, ...o}; this.force = 0; this.plie = 0; this.pliee = false; this.souris = null; this.saut = {}; this.icones = {}; this.pret = this.habille(this.o.habit); }
   async habille(id) {
-    const h = HABITS[id], [cadre, ...ic] = await Promise.all([h.cadre ? image('cadre-' + id) : null, ...APPS.map((a) => image(a[0]))]);
-    this.o.habit = id; this.h = {...h, id, a: rgb(h.a), b: rgb(h.b), t: rgb(h.t), x: rgb(h.x), im: cadre}; APPS.forEach((a, i) => this.icones[a[0]] = ic[i]); this.peint();
+    const h = HABITS[id], [cadre, dragon, ...ic] = await Promise.all([h.cadre ? image('cadre-' + id) : null, image('dragon'), ...APPS.map((a) => image(a[0]))]);
+    this.dragon = dragon; this.o.habit = id; this.h = {...h, id, a: rgb(h.a), b: rgb(h.b), t: rgb(h.t), x: rgb(h.x), im: cadre}; APPS.forEach((a, i) => this.icones[a[0]] = ic[i]); this.peint();
   }
   get vert() { return this.o.bord === 'gauche' || this.o.bord === 'droite'; }
   elements() {
     const p = this.o.part, v = [];
     if (p !== 'infos') { v.push({g: 'dem', nom: 'Démarrer'}, {g: 'rech', nom: 'Rechercher'}); APPS.forEach((a, i) => v.push({g: 'app', nom: a[1], id: a[0], n: a[2], actif: i === 1})); if (p === 'tout') v.push({g: 'trait'}); }
-    if (p !== 'raccourcis') { v.push({g: 'mes', nom: 'Processeur, carte graphique, mémoire'}); RAPIDES.forEach((r) => v.push({g: 'rap', id: r[0], nom: r[1]})); v.push({g: 'heure', nom: 'Heure et calendrier'}, {g: 'reg', nom: 'Réglages de la barre'}); }
+    if (p !== 'raccourcis') { v.push({g: 'mes', nom: 'Processeur, carte graphique, mémoire'}, {g: 'temp', nom: 'Températures du processeur et de la carte graphique'}); RAPIDES.forEach((r) => v.push({g: 'rap', id: r[0], nom: r[1]})); v.push({g: 'heure', nom: 'Heure et calendrier'}, {g: 'reg', nom: 'Réglages de la barre'}); }
     v.push({g: 'pli', nom: 'Replier la barre'}); return v;
   }
-  tailleDe(e, t) { const champ = this.o.champ && !this.vert; return {app: t, dem: t, rech: champ ? t * 3.3 : t * .86, rap: t * .58, reg: t * .58, pli: t * .44, trait: t * .12, mes: t * .92 * 3 + t * .28, heure: t * (this.vert ? .9 : 1.65)}[e.g]; }
+  tailleDe(e, t) { const champ = this.o.champ && !this.vert; return {app: t, dem: t, rech: champ ? t * 3.3 : t * .86, rap: t * .58, reg: t * .86, pli: t * .44, trait: t * .12, mes: t * .92 * 3 + t * .28, temp: t * .92 * 2 + t * .14, heure: t * (this.vert ? .9 : 1.65)}[e.g]; }
   dispose() {
     const long = this.vert ? this.H : this.L, el = this.elements(), T = this.o.taille, pad = T * .2 + (this.h.cadre ? 9 : 6) * T / 46, ep = T + 2 * pad, bout = pad * (this.h.cadre ? 1.35 : 1), G = T * 10 / 46;
     const somme = (t, g) => el.reduce((s, e) => s + this.tailleDe(e, t), 0) + g * (el.length - 1), k = Math.min(1, (long - 2 * bout - 2 * this.o.marge) / somme(T, G)), t = T * k, g = G * k;
@@ -95,9 +94,13 @@ class Barre {
       else if (x.g === 'rech') {
         const champ = this.o.champ && !this.vert, ht = champ ? t * .74 : l, z = mid(ht); rr(z, ht / 2, css(h.a, vise ? .28 : .13)); contour(z, ht / 2, css(h.a, vise ? .9 : .45), 1.2 * e);
         if (champ) { signe('loupe', [z[0] + ht * .2, z[1], ht * .7, ht], .6, css(h.a)); txt('Rechercher', ht * .38, z[0] + ht, z[1] + ht / 2, css(h.x, .85), 400, 'left'); } else signe('loupe', z, .44, css(h.a));
-      } else if (x.g === 'mes') {
-        const u = (l - 2 * t * .14) / 3; ['CPU', 'GPU', 'RAM'].forEach((n, k) => { const s = a + k * (u + t * .14), z = this.cote(s, base + (t - u) / 2, s + u, base + (t + u) / 2), cx = z[0] + u / 2, cy = z[1] + u / 2, arc = (v, co) => { c.beginPath(); c.arc(cx, cy, u * .46, -Math.PI / 2, -Math.PI / 2 + v * 2 * Math.PI); c.strokeStyle = co; c.lineWidth = u * .07; c.lineCap = 'round'; c.stroke(); }; arc(1, css(h.x, .14)); arc(V[k] / 100, css(mel(h.a, h.b, k * .5))); txt(V[k], u * .31, cx, cy - u * .1, css(h.x), 600); txt(n, u * .18, cx, cy + u * .2, css(h.x, .66)); });
-      } else if (x.g === 'rap' || x.g === 'reg') { const z = mid(l); if (vise) rr(z, 8 * e, css(h.a, .22)); signe(x.g === 'reg' ? 'roue' : x.id, z, .66, x.g === 'reg' ? css(h.a) : css(h.x, .92)); }
+      } else if (x.g === 'mes' || x.g === 'temp') {
+        const chaud = x.g === 'temp', NOMS = chaud ? ['CPU', 'GPU'] : ['CPU', 'GPU', 'RAM'], N = NOMS.length, W = chaud ? V.slice(3) : V, u = (l - (N - 1) * t * .14) / N; NOMS.forEach((n, k) => { const s = a + k * (u + t * .14), z = this.cote(s, base + (t - u) / 2, s + u, base + (t + u) / 2), cx = z[0] + u / 2, cy = z[1] + u / 2, arc = (v, co) => { c.beginPath(); c.arc(cx, cy, u * .46, -Math.PI / 2, -Math.PI / 2 + v * 2 * Math.PI); c.strokeStyle = co; c.lineWidth = u * .07; c.lineCap = 'round'; c.stroke(); }; arc(1, css(h.x, .14)); arc(W[k] / 100, css(mel(h.a, h.b, chaud ? k : k * .5))); txt(W[k] + (chaud ? '°' : ''), u * .31, cx, cy - u * .1, css(h.x), 600); txt(n, u * .18, cx, cy + u * .2, css(h.x, .66)); });
+      } else if (x.g === 'reg') {
+        const z = mid(l), ra = l * (vise ? .5 : .46), cx = z[0] + z[2] / 2, cy = z[1] + z[3] / 2;
+        if (this.dragon) c.drawImage(this.dragon, cx - ra, cy - ra, 2 * ra, 2 * ra);
+        contour([cx - ra, cy - ra, 2 * ra, 2 * ra], ra, css(h.a, vise ? 1 : .75), 1.4 * e);
+      } else if (x.g === 'rap') { const z = mid(l); if (vise) rr(z, 8 * e, css(h.a, .22)); signe(x.id, z, .66, css(h.x, .92)); }
       else if (x.g === 'pli') { const z = mid(l); if (vise) rr(z, 8 * e, css(h.a, .22)); signe(this.o.bord, z, .8, css(h.a)); }
       else if (x.g === 'heure') {
         const z = mid(t), my = z[1] + z[3] / 2, D = new Date(), th = t * (this.vert ? .34 : .44); if (vise) rr(z, 8 * e, css(h.a, .16));
