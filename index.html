@@ -14,6 +14,8 @@
 <meta property="og:image" content="https://astarh0t.github.io/dragonpulse-barre/images/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <style>
+  @font-face { font-family: "Chakra Petch"; font-weight: 400; src: url(polices/ChakraPetch-Regular.woff2) format("woff2"); }
+  @font-face { font-family: "Chakra Petch"; font-weight: 600; src: url(polices/ChakraPetch-SemiBold.woff2) format("woff2"); }
   :root {
     --nuit: #03090c; --trait: rgba(185,203,208,.18); --eclair: #3FE0E8; --argent: #B9CBD0; --ecume: #ECF6F7;
     --titre: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif; --corps: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
@@ -284,6 +286,8 @@ new IntersectionObserver(([e]) => { if (e.isIntersecting && !calme) film.play().
 son.onclick = () => { film.muted = false; film.volume = 1; film.currentTime = 0; film.controls = true; film.play(); son.remove(); };
 
 marque(); pose(); choisit('coeur-ia'); suit();
+// la police de la barre arrive après le premier dessin
+Promise.all([400, 600].map((g) => document.fonts.load(`${g} 16px "Chakra Petch"`))).then(() => [...barres, ...vignettes.map((v) => v[0])].forEach((b) => b.h && b.peint())).catch(() => {});
 </script>
 </body>
 </html>

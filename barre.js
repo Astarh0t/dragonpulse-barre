@@ -10,7 +10,7 @@ const HABITS = {
   'verre-aurore': {nom: 'Verre aurore', a: '#7BE8C8', b: '#C59BFF', t: '#1B1636', x: '#F4F0FF', c: 20, police: 0},
 };
 const APPS = [['explorateur', 'Explorateur de fichiers', 1], ['edge', 'Microsoft Edge', 3], ['notes', 'Bloc-notes', 0], ['calculatrice', 'Calculatrice', 1], ['paint', 'Paint', 0], ['terminal', 'Terminal', 2], ['store', 'Microsoft Store', 0]];
-const POLICES = ['"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif', 'Bahnschrift,"DIN Alternate","Segoe UI",sans-serif'];
+const POLICES = ['"Chakra Petch","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif', 'Bahnschrift,"DIN Alternate","Segoe UI",sans-serif'];
 const SIGNES = {  // sur 24 × 24, en traits
   loupe: 'M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12M14.5 14.5 20 20', icones: 'M5 15l7-7 7 7', reseau: 'M2.5 10a13.5 13.5 0 0 1 19 0M5.8 13.2a9 9 0 0 1 12.4 0M9 16.3a4.3 4.3 0 0 1 6 0M12 19.4v.1',
   son: 'M4 10v4h3.2L12 18V6L7.200 10zM15.500 9.200a4 4 0 0 1 0 5.600M18 6.800a7.400 7.400 0 0 1 0 10.400', micro: 'M12 3.500a2.700 2.700 0 0 0-2.700 2.700v5.600a2.700 2.700 0 0 0 5.400 0V6.200A2.700 2.700 0 0 0 12 3.500M6.500 11.500a5.500 5.500 0 0 0 11 0M12 17v3.500',
